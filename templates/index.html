@@ -1,299 +1,216 @@
 <!-- Declara que el documento usa HTML5. -->
-<!DOCTYPE html>
+<!doctype html>
 <!-- Define español como idioma principal de la página. -->
 <html lang="es" data-bs-theme="dark">
-<!-- Abre la sección de metadatos y estilos. -->
-<head>
-    <!-- Permite representar caracteres especiales como símbolos y acentos. -->
-    <meta charset="UTF-8">
-    <!-- Ajusta el diseño al ancho real de pantallas móviles. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Establece el título visible en la pestaña del navegador. -->
-    <title>Conversor de Divisas</title>
-    <!-- Bootstrap proporciona componentes y utilidades responsive. -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Los estilos propios del proyecto se cargan desde un archivo separado. -->
-    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
-    <!-- Carga la biblioteca Chart.js desde su CDN oficial. -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<!-- Inicio del contenido visible de la página. -->
-<body class="app-body">
-    <!-- Contenedor centrado que limita el ancho de toda la interfaz. -->
-    <main class="container app-container">
-        <!-- Tarjeta que agrupa el formulario de conversión. -->
-        <section class="card app-card">
-            <!-- Muestra el título principal. -->
-            <h1 class="app-title">💱 Conversor de Divisas</h1>
-            <!-- Indica la fuente oficial usada por la aplicación. -->
-            <p class="subtitle">Tipos de cambio oficiales en tiempo real (Frankfurter API v2)</p>
+	<!-- Abre la sección de metadatos y estilos. -->
+	<head>
+		<!-- Permite representar caracteres especiales como símbolos y acentos. -->
+		<meta charset="UTF-8" />
+		<!-- Ajusta el diseño al ancho real de pantallas móviles. -->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- Establece el título visible en la pestaña del navegador. -->
+		<title>Conversor de Divisas</title>
+		<!-- Bootstrap proporciona componentes y utilidades responsive. -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<!-- Los estilos propios del proyecto se cargan desde un archivo separado. -->
+		<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+		<!-- Carga la biblioteca Chart.js desde su CDN oficial. -->
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	</head>
+	<!-- Inicio del contenido visible de la página. -->
+	<body class="app-body">
+		<!-- Contenedor centrado que limita el ancho de toda la interfaz. -->
+		<main class="container app-container">
+			<!-- Tarjeta que agrupa el formulario de conversión. -->
+			<section class="card app-card">
+				<!-- Muestra el título principal. -->
+				<h1 class="app-title">💱 Conversor de Divisas</h1>
+				<!-- Indica la fuente oficial usada por la aplicación. -->
+				<p class="subtitle">
+					Tipos de cambio oficiales en tiempo real (Frankfurter API v2)
+				</p>
 
-            <!-- Envía los datos mediante POST a la ruta principal. -->
-            <form method="POST" action="/">
-                <!-- Usa una cuadrícula para distribuir los controles. -->
-                <div class="form-grid">
-                    <!-- Agrupa el campo del importe. -->
-                    <div class="form-group amount-group">
-                        <!-- Relaciona la etiqueta accesible con el campo. -->
-                        <label for="cantidad">Importe</label>
-                        <!-- Permite números decimales y exige un valor positivo. -->
-                        <input class="form-control" type="number" id="cantidad" name="cantidad" step="any" min="0.0001" value="{{ cantidad }}" required>
-                    </div>
+				<!-- Envía los datos mediante POST a la ruta principal. -->
+				<form method="POST" action="/">
+					<!-- Usa una cuadrícula para distribuir los controles. -->
+					<div class="form-grid">
+						<!-- Agrupa el campo del importe. -->
+						<div class="form-group amount-group">
+							<!-- Relaciona la etiqueta accesible con el campo. -->
+							<label for="cantidad">Importe</label>
+							<!-- Permite números decimales y exige un valor positivo. -->
+							<input
+								class="form-control"
+								type="number"
+								id="cantidad"
+								name="cantidad"
+								step="any"
+								min="0.0001"
+								value="{{ cantidad }}"
+								required
+							/>
+						</div>
 
-                    <!-- Agrupa el selector de moneda origen. -->
-                    <div class="form-group">
-                        <!-- Identifica la lista de origen. -->
-                        <label for="origen">De (Origen)</label>
-                        <!-- Filtra las opciones de origen mientras el usuario escribe. -->
-                        <input type="text" id="buscarOrigen" class="form-control search-input" placeholder="🔍 Buscar divisa (ej. EUR, Dólar)..." autocomplete="off">
-                        <!-- Lista todas las divisas recibidas desde Flask. -->
-                        <select class="form-select" id="origen" name="origen">
-                            <!-- Repite una opción por cada divisa disponible. -->
-                            {% for codigo, info in divisas.items() %}
-                                <!-- Marca seleccionada la moneda origen almacenada. -->
-                                <option value="{{ codigo }}" {% if codigo == origen %}selected{% endif %}>
-                                    <!-- Muestra código, nombre y símbolo opcional. -->
-                                    {{ codigo }} - {{ info.name }}{% if info.symbol %} ({{ info.symbol }}){% endif %}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
+						<!-- Agrupa el selector de moneda origen. -->
+						<div class="form-group">
+							<!-- Identifica la lista de origen. -->
+							<label for="origen">De (Origen)</label>
+							<!-- Filtra las opciones de origen mientras el usuario escribe. -->
+							<input
+								type="text"
+								id="buscarOrigen"
+								class="form-control search-input"
+								placeholder="🔍 Buscar divisa (ej. EUR, Dólar)..."
+								autocomplete="off"
+							/>
+							<!-- Lista todas las divisas recibidas desde Flask. -->
+							<select class="form-select" id="origen" name="origen">
+								<!-- Repite una opción por cada divisa disponible. -->
+								{% for codigo, info in divisas.items() %}
+								<!-- Marca seleccionada la moneda origen almacenada. -->
+								<option value="{{ codigo }}" {% if codigo == origen %}selected{% endif %}>
+									<!-- Muestra código, nombre y símbolo opcional. -->
+									{{ codigo }} - {{ info.name }}{% if info.symbol %} ({{ info.symbol }}){% endif %}
+								</option>
+								{% endfor %}
+							</select>
+						</div>
 
-                    <!-- Botón que invierte origen y destino sin enviar el formulario. -->
-                    <button type="button" id="btnIntercambiar" class="btn swap-btn" title="Intercambiar divisas" aria-label="Intercambiar divisas">⇄</button>
+						<!-- Botón que invierte origen y destino sin enviar el formulario. -->
+						<button
+							type="button"
+							id="btnIntercambiar"
+							class="btn swap-btn"
+							title="Intercambiar divisas"
+							aria-label="Intercambiar divisas"
+						>
+							⇄
+						</button>
 
-                    <!-- Agrupa el selector de moneda destino. -->
-                    <div class="form-group">
-                        <!-- Identifica la lista de destino. -->
-                        <label for="destino">A (Destino)</label>
-                        <!-- Filtra las opciones de destino mientras el usuario escribe. -->
-                        <input type="text" id="buscarDestino" class="form-control search-input" placeholder="🔍 Buscar divisa (ej. USD, Yen)..." autocomplete="off">
-                        <!-- Lista todas las divisas recibidas desde Flask. -->
-                        <select class="form-select" id="destino" name="destino">
-                            <!-- Repite una opción por cada divisa disponible. -->
-                            {% for codigo, info in divisas.items() %}
-                                <!-- Marca seleccionada la moneda destino almacenada. -->
-                                <option value="{{ codigo }}" {% if codigo == destino %}selected{% endif %}>
-                                    <!-- Muestra código, nombre y símbolo opcional. -->
-                                    {{ codigo }} - {{ info.name }}{% if info.symbol %} ({{ info.symbol }}){% endif %}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
+						<!-- Agrupa el selector de moneda destino. -->
+						<div class="form-group">
+							<!-- Identifica la lista de destino. -->
+							<label for="destino">A (Destino)</label>
+							<!-- Filtra las opciones de destino mientras el usuario escribe. -->
+							<input
+								type="text"
+								id="buscarDestino"
+								class="form-control search-input"
+								placeholder="🔍 Buscar divisa (ej. USD, Yen)..."
+								autocomplete="off"
+							/>
+							<!-- Lista todas las divisas recibidas desde Flask. -->
+							<select class="form-select" id="destino" name="destino">
+								<!-- Repite una opción por cada divisa disponible. -->
+								{% for codigo, info in divisas.items() %}
+								<!-- Marca seleccionada la moneda destino almacenada. -->
+								<option value="{{ codigo }}" {% if codigo == destino %}selected{% endif %}>
+									<!-- Muestra código, nombre y símbolo opcional. -->
+									{{ codigo }} - {{ info.name }}{% if info.symbol %} ({{ info.symbol }}){% endif %}
+								</option>
+								{% endfor %}
+							</select>
+						</div>
 
-                    <!-- Envía el formulario al servidor para calcular la conversión. -->
-                    <button type="submit" class="btn btn-primary submit-btn">Convertir</button>
-                </div>
-            </form>
+						<!-- Envía el formulario al servidor para calcular la conversión. -->
+						<button type="submit" class="btn btn-primary submit-btn">Convertir</button>
+					</div>
+				</form>
 
-            <!-- Renderiza el recuadro de error solo cuando Flask envía uno. -->
-            {% if error %}
-                <div class="alert alert-danger error-box" role="alert">{{ error }}</div>
-            {% endif %}
-        </section>
+				<!-- Renderiza el recuadro de error solo cuando Flask envía uno. -->
+				{% if error %}
+				<div class="alert alert-danger error-box" role="alert">{{ error }}</div>
+				{% endif %}
+			</section>
 
-        <!-- Renderiza el bloque completo solo después de una conversión exitosa. -->
-        {% if resultado %}
-            <section class="card app-card">
-                <!-- Organiza el resumen principal y la variación mensual. -->
-                <div class="result-header">
-                    <div>
-                        <!-- Muestra el importe original introducido por el usuario. -->
-                        <div class="result-sub">{{ "{:,.2f}".format(cantidad) }} {{ origen }} =</div>
-                        <!-- Muestra el importe convertido con cuatro decimales. -->
-                        <div class="result-main">{{ "{:,.4f}".format(resultado.convertido) }} {{ destino }}</div>
-                        <!-- Muestra la tasa unitaria y la fecha de consulta. -->
-                        <div class="result-sub">
-                            1 {{ origen }} = {{ "{:,.6f}".format(resultado.tasa) }} {{ destino }} · Fecha: {{ resultado.fecha }}
-                        </div>
-                    </div>
+			<!-- Renderiza el bloque completo solo después de una conversión exitosa. -->
+			{% if resultado %}
+			<section class="card app-card">
+				<!-- Organiza el resumen principal y la variación mensual. -->
+				<div class="result-header">
+					<div>
+						<!-- Muestra el importe original introducido por el usuario. -->
+						<div class="result-sub">{{ "{:,.2f}".format(cantidad) }} {{ origen }} =</div>
+						<!-- Muestra el importe convertido con cuatro decimales. -->
+						<div class="result-main">
+							{{ "{:,.4f}".format(resultado.convertido) }} {{ destino }}
+						</div>
+						<!-- Muestra la tasa unitaria y la fecha de consulta. -->
+						<div class="result-sub">
+							1 {{ origen }} = {{ "{:,.6f}".format(resultado.tasa) }} {{ destino }} ·
+							Fecha: {{ resultado.fecha }}
+						</div>
+					</div>
 
-                    <!-- Muestra la variación 30 días solo si existe un dato calculable. -->
-                    {% if resultado.diferencia_30d is not none %}
-                        <!-- Elige verde o rojo según el signo de la variación. -->
-                        <span class="badge {{ 'badge-up' if resultado.diferencia_30d >= 0 else 'badge-down' }}">
-                            {{ '+' if resultado.diferencia_30d >= 0 else '' }}{{ "{:.2f}".format(resultado.diferencia_30d) }}% (30 días)
-                        </span>
-                    {% endif %}
-                </div>
+					<!-- Muestra la variación 30 días solo si existe un dato calculable. -->
+					{% if resultado.diferencia_30d is not none %}
+					<!-- Elige verde o rojo según el signo de la variación. -->
+					<span
+						class="badge {{ 'badge-up' if resultado.diferencia_30d >= 0 else 'badge-down' }}"
+					>
+						{{ '+' if resultado.diferencia_30d >= 0 else '' }}{{
+						"{:.2f}".format(resultado.diferencia_30d) }}% (30 días)
+					</span>
+					{% endif %}
+				</div>
 
-                <!-- Dibuja el gráfico solo si existen fechas y valores históricos. -->
-                {% if resultado.fechas_grafico and resultado.valores_grafico %}
-                    <div class="chart-container">
-                        <!-- Guarda datos JSON y configuración como atributos del canvas. -->
-                        <canvas id="graficoHistorico"
-                                data-fechas='{{ resultado.fechas_grafico | tojson }}'
-                                data-valores='{{ resultado.valores_grafico | tojson }}'
-                                data-subida="{{ 'true' if (resultado.diferencia_30d or 0) >= 0 else 'false' }}"
-                                data-etiqueta="1 {{ origen }} en {{ destino }}">
-                        </canvas>
-                    </div>
-                {% endif %}
+				<!-- Dibuja el gráfico solo si existen fechas y valores históricos. -->
+				{% if resultado.fechas_grafico and resultado.valores_grafico %}
+				<div class="chart-container">
+					<!-- Guarda datos JSON y configuración como atributos del canvas. -->
+					<canvas
+						id="graficoHistorico"
+						data-fechas='{{ resultado.fechas_grafico | tojson }}'
+						data-valores='{{ resultado.valores_grafico | tojson }}'
+						data-subida="{{ 'true' if (resultado.diferencia_30d or 0) >= 0 else 'false' }}"
+						data-etiqueta="1 {{ origen }} en {{ destino }}"
+					>
+					</canvas>
+				</div>
+				{% endif %}
 
-                <!-- Muestra la tabla comparativa solo si contiene filas. -->
-                {% if resultado.comparativa %}
-                    <h2 class="comparison-title">Comparativa rápida ({{ "{:,.2f}".format(cantidad) }} {{ origen }})</h2>
-                    <!-- Construye una tabla semántica para las monedas de referencia. -->
-                    <table class="table table-dark table-hover align-middle mb-0">
-                        <thead>
-                            <tr>
-                                <!-- Encabezado de divisa. -->
-                                <th>Divisa</th>
-                                <!-- Encabezado de tasa respecto al origen. -->
-                                <th>Tasa (1 {{ origen }})</th>
-                                <!-- Encabezado del equivalente convertido. -->
-                                <th>Equivalente</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Repite una fila por cada divisa comparada. -->
-                            {% for item in resultado.comparativa %}
-                                <tr>
-                                    <!-- Muestra código y nombre comercial. -->
-                                    <td><strong>{{ item.codigo }}</strong> — {{ item.nombre }}</td>
-                                    <!-- Muestra la tasa unitaria con cuatro decimales. -->
-                                    <td>{{ "{:,.4f}".format(item.tasa) }}</td>
-                                    <!-- Muestra el importe equivalente con dos decimales. -->
-                                    <td><strong>{{ "{:,.2f}".format(item.valor) }} {{ item.codigo }}</strong></td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                {% endif %}
-            </section>
-        {% endif %}
-    </main>
+				<!-- Muestra la tabla comparativa solo si contiene filas. -->
+				{% if resultado.comparativa %}
+				<h2 class="comparison-title">
+					Comparativa rápida ({{ "{:,.2f}".format(cantidad) }} {{ origen }})
+				</h2>
+				<!-- Construye una tabla semántica para las monedas de referencia. -->
+				<table class="table table-dark table-hover align-middle mb-0">
+					<thead>
+						<tr>
+							<!-- Encabezado de divisa. -->
+							<th>Divisa</th>
+							<!-- Encabezado de tasa respecto al origen. -->
+							<th>Tasa (1 {{ origen }})</th>
+							<!-- Encabezado del equivalente convertido. -->
+							<th>Equivalente</th>
+						</tr>
+					</thead>
+					<tbody>
+						<!-- Repite una fila por cada divisa comparada. -->
+						{% for item in resultado.comparativa %}
+						<tr>
+							<!-- Muestra código y nombre comercial. -->
+							<td><strong>{{ item.codigo }}</strong> — {{ item.nombre }}</td>
+							<!-- Muestra la tasa unitaria con cuatro decimales. -->
+							<td>{{ "{:,.4f}".format(item.tasa) }}</td>
+							<!-- Muestra el importe equivalente con dos decimales. -->
+							<td>
+								<strong>{{ "{:,.2f}".format(item.valor) }} {{ item.codigo }}</strong>
+							</td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+				{% endif %}
+			</section>
+			{% endif %}
+		</main>
 
-    <!-- Inicio de la lógica JavaScript ejecutada por el navegador. -->
-    <script>
-        // Configura un campo de texto que filtra las opciones de un select.
-        function configurarBuscador(inputId, selectId) {
-            // Obtiene el campo de búsqueda.
-            const input = document.getElementById(inputId);
-            // Obtiene la lista desplegable asociada.
-            const select = document.getElementById(selectId);
-            // Termina si alguno de los elementos no existe.
-            if (!input || !select) return;
-
-            // Conserva una copia de todas las opciones originales.
-            const opcionesOriginales = Array.from(select.options);
-
-            // Reacciona cada vez que el usuario modifica el texto.
-            input.addEventListener('input', function () {
-                // Convierte el filtro a minúsculas y elimina espacios extremos.
-                const filtro = this.value.toLowerCase().trim();
-                // Conserva temporalmente la opción seleccionada.
-                const valorActual = select.value;
-                // Vacía temporalmente la lista.
-                select.innerHTML = '';
-
-                // Conserva solo las opciones cuyo texto contiene el filtro.
-                const coincidencias = opcionesOriginales.filter(opt =>
-                    opt.text.toLowerCase().includes(filtro)
-                );
-
-                // Añade al select cada opción que pasó el filtro.
-                coincidencias.forEach(opt => select.appendChild(opt));
-
-                // Restablece la selección anterior si todavía aparece.
-                if (coincidencias.some(opt => opt.value === valorActual)) {
-                    select.value = valorActual;
-                }
-            });
-        }
-
-        // Activa el buscador para la divisa origen.
-        configurarBuscador('buscarOrigen', 'origen');
-        // Activa el buscador para la divisa destino.
-        configurarBuscador('buscarDestino', 'destino');
-
-        // Obtiene el botón que intercambia las divisas.
-        const btnIntercambiar = document.getElementById('btnIntercambiar');
-        // Solo configura el evento si el botón existe.
-        if (btnIntercambiar) {
-            // Ejecuta el intercambio al hacer clic.
-            btnIntercambiar.addEventListener('click', function () {
-                // Obtiene el select de origen.
-                const selectOrigen = document.getElementById('origen');
-                // Obtiene el select de destino.
-                const selectDestino = document.getElementById('destino');
-                // Guarda temporalmente el valor origen.
-                const temp = selectOrigen.value;
-                // Asigna el destino como nuevo origen.
-                selectOrigen.value = selectDestino.value;
-                // Asigna el origen temporal como nuevo destino.
-                selectDestino.value = temp;
-            });
-        }
-
-        // Obtiene el canvas creado por el resultado.
-        const canvas = document.getElementById('graficoHistorico');
-        // Solo crea el gráfico cuando existe un canvas.
-        if (canvas) {
-            // Obtiene el contexto 2D necesario para Chart.js.
-            const ctx = canvas.getContext('2d');
-            // Convierte las fechas almacenadas desde Jinja en un arreglo JS.
-            const fechas = JSON.parse(canvas.dataset.fechas);
-            // Convierte las tasas almacenadas desde Jinja en un arreglo JS.
-            const valores = JSON.parse(canvas.dataset.valores);
-            // Lee si la variación final fue positiva.
-            const esSubida = canvas.dataset.subida === 'true';
-            // Obtiene la descripción que aparecerá como conjunto de datos.
-            const etiqueta = canvas.dataset.etiqueta;
-
-            // Selecciona verde para subida y rojo para bajada.
-            const colorLinea = esSubida ? '#16a34a' : '#dc2626';
-            // Selecciona un relleno semitransparente del mismo color.
-            const colorFondo = esSubida ? 'rgba(22, 163, 74, 0.1)' : 'rgba(220, 38, 38, 0.1)';
-
-            // Crea una nueva instancia de gráfico lineal.
-            new Chart(ctx, {
-                // Indica que el gráfico debe usar líneas.
-                type: 'line',
-                data: {
-                    // Usa las fechas como etiquetas del eje horizontal.
-                    labels: fechas,
-                    datasets: [{
-                        // Define el texto técnico de la serie.
-                        label: etiqueta,
-                        // Define los valores numéricos trazados.
-                        data: valores,
-                        // Aplica el color calculado al contorno.
-                        borderColor: colorLinea,
-                        // Aplica el relleno semitransparente.
-                        backgroundColor: colorFondo,
-                        // Define el grosor de la línea.
-                        borderWidth: 2,
-                        // Rellena el área bajo la línea.
-                        fill: true,
-                        // Suaviza las conexiones entre puntos.
-                        tension: 0.3,
-                        // Reduce el tamaño visible de los puntos.
-                        pointRadius: 2
-                    }]
-                },
-                options: {
-                    // Permite que el gráfico se ajuste al contenedor.
-                    responsive: true,
-                    // Desactiva la relación automática de altura y ancho.
-                    maintainAspectRatio: false,
-                    // Oculta la leyenda porque el subtítulo ya identifica la serie.
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        // Oculta las líneas verticales del eje X.
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: '#9ca3af' }
-                        },
-                        // Muestra hasta cuatro decimales en el eje Y.
-                        y: {
-                            grid: { color: 'rgba(148, 163, 184, 0.12)' },
-                            ticks: { color: '#9ca3af', precision: 4 }
-                        }
-                    }
-                }
-            });
-        }
-    </script>
-</body>
+		<!-- Carga desde static el JavaScript de buscadores, intercambio y gráfico. -->
+		<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+	</body>
 </html>

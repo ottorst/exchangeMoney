@@ -96,10 +96,12 @@ exchangeMoney/
 ├── .gitignore             # Git exclusions
 ├── path/to/venv/          # Existing virtual environment
 ├── static/
-│   └── css/
-│       └── style.css      # Dark theme and custom styles
+│   ├── css/
+│   │   └── style.css      # Dark theme and custom styles
+│   └── js/
+│       └── app.js         # Currency search, swap, and chart behavior
 └── templates/
-    └── index.html         # Template and JavaScript
+    └── index.html         # Page template
 ```
 
 ## Existing Virtual Environment
@@ -234,10 +236,12 @@ exchangeMoney/
 ├── .gitignore             # Archivos excluidos de Git
 ├── path/to/venv/          # Entorno virtual existente en este proyecto
 ├── static/
-│   └── css/
-│       └── style.css      # Tema oscuro y estilos personalizados
+│   ├── css/
+│   │   └── style.css      # Tema oscuro y estilos personalizados
+│   └── js/
+│       └── app.js         # Búsqueda, intercambio y gráfico
 └── templates/
-    └── index.html         # Plantilla y JavaScript
+    └── index.html         # Plantilla de la página
 ```
 
 ## Entorno virtual existente
