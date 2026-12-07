@@ -1,0 +1,35 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+path/to/venv/
+
+# Cachés y archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Distribución y herramientas
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Configuración local del editor
+.vscode/
+.idea/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Variables y secretos locales
+.env
+.env.*
+*.pem
+pyvenv.cfg
