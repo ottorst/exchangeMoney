@@ -6,6 +6,8 @@ Web application for teaching my son and nephew how to check exchange rates, conv
 
 ## Features
 
+The best way to determine what features this application should have to meet the goals we’ve set for ourselves.
+
 - Dynamic currency catalog with ISO code, name, and symbol.
 - Amount conversion between currencies.
 - Built-in search to filter source and destination lists.
@@ -16,6 +18,8 @@ Web application for teaching my son and nephew how to check exchange rates, conv
 - In-memory catalog cache and visible error handling.
 
 ## Technologies
+
+A way to understand all the technology we need to incorporate and to be able to explain each step—from installation and setup to activating the virtual environment and executing a simple project.
 
 - Python 3
 - Flask and Jinja2
@@ -58,11 +62,19 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
+Or
+
+```bash
+flask --app app run --debug
+```
+
 Open `http://127.0.0.1:5000` in your browser.
 
 > Development mode enables `debug=True`. Do not use this option in production.
 
 ## Usage
+
+To understand how it works—which is an important part of the brief explanation that should be given to the user at the outset.
 
 1. Enter an amount greater than zero.
 2. Select the source currency.
@@ -73,6 +85,8 @@ Open `http://127.0.0.1:5000` in your browser.
 Use the `⇄` button to swap the source and destination currencies, or type in the search fields to filter the lists.
 
 ## Project Structure
+
+Although it’s not a professional-grade structure, they’ll understand that there are best practices for structure and essential files.
 
 ```text
 exchangeMoney/
@@ -110,6 +124,8 @@ python -m pip freeze
 
 ## API
 
+To explain what an API is and how this particular one works.
+
 The application primarily uses:
 
 - `GET /v2/currencies`: currency catalog.
@@ -126,6 +142,8 @@ Aplicación web para explicar a mi hijo y a mi sobrino sobre cómo consultar tip
 
 ## Funcionalidades
 
+La mejor forma de saber qué debería tener esta aplicación para cumplir las metas que nos hemos propuesto.
+
 - Catálogo dinámico de divisas con código ISO, nombre y símbolo.
 - Conversión de importes entre divisas.
 - Buscador integrado para filtrar las listas de origen y destino.
@@ -136,6 +154,8 @@ Aplicación web para explicar a mi hijo y a mi sobrino sobre cómo consultar tip
 - Caché en memoria del catálogo y gestión visible de errores.
 
 ## Tecnologías
+
+Forma de comprender toda la tecnología que debemos involucrar y poder explicar cada paso desde la instalación, preparación, activación del entorno virtual y ejecución de proyecto simple.
 
 - Python 3
 - Flask y Jinja2
@@ -178,11 +198,21 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
+O también
+
+Or
+
+```bash
+flask --app app run --debug
+```
+
 Abre `http://127.0.0.1:5000` en el navegador.
 
 > El modo de desarrollo activa `debug=True`. No uses esa opción en producción.
 
 ## Uso
+
+Para comprender el funcionamiento y que es parte importante de la breve explicación que se le debe dar inicialmente al usuario.
 
 1. Introduce un importe mayor que cero.
 2. Selecciona la divisa de origen.
@@ -193,6 +223,8 @@ Abre `http://127.0.0.1:5000` en el navegador.
 Puedes usar el botón `⇄` para invertir origen y destino, o escribir en los buscadores para filtrar las listas.
 
 ## Estructura
+
+Aunque no es una estructura profesional, ellos comprenderán que hay buenas prácticas de estructura y ficheros esenciales.
 
 ```text
 exchangeMoney/
@@ -229,6 +261,8 @@ python -m pip freeze
 ```
 
 ## API
+
+Para explicar qué es una API y cómo funciona esta en particular.
 
 La aplicación usa principalmente:
 
