@@ -68,7 +68,14 @@ Or
 flask --app app run --debug
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open either `http://127.0.0.1:5000` or `http://localhost:5000` in your browser.
+
+Both addresses normally reach the same local development server. `localhost` is a
+hostname resolved by your operating system; if the numeric address works but
+`localhost` does not, check the system's `localhost` name resolution and any
+browser proxy settings. Keep the server bound to the local machine; binding to
+`0.0.0.0` is unnecessary for this and can make it reachable from other devices
+on your network.
 
 > Development mode enables `debug=True`. Do not use this option in production.
 
@@ -208,7 +215,14 @@ Or
 flask --app app run --debug
 ```
 
-Abre `http://127.0.0.1:5000` en el navegador.
+Abre `http://127.0.0.1:5000` o `http://localhost:5000` en el navegador.
+
+Normalmente, ambas direcciones llegan al mismo servidor local. `localhost` es
+un nombre que resuelve el sistema operativo; si la dirección numérica funciona
+pero `localhost` no, revisa la resolución del nombre `localhost` en el sistema
+y la configuración del proxy del navegador. Mantén el servidor limitado al
+equipo local: enlazarlo a `0.0.0.0` no es necesario para esto y puede permitir
+el acceso desde otros dispositivos de la red.
 
 > El modo de desarrollo activa `debug=True`. No uses esa opción en producción.
 
