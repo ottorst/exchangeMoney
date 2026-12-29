@@ -43,6 +43,8 @@ Run these commands from the project folder:
 # macOS/Linux
 python3 -m venv .venv
 source .venv/bin/activate
+OR
+source ./path/to/venv/bin/activate
 
 # Windows
 python -m venv .venv
@@ -188,6 +190,8 @@ Desde la carpeta del proyecto:
 # macOS/Linux
 python3 -m venv .venv
 source .venv/bin/activate
+OR
+source ./path/to/venv/bin/activate
 
 # Windows
 python -m venv .venv
